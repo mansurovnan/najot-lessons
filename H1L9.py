@@ -193,7 +193,7 @@ print(len(dic.values()))
 
 #14/1-masala
 #14/2-masala
-dic = {"a": 1, "b": 2}
+dic = {"a": 1, "b": 3}
 
 # Sikl yordamida qiymatlarni chiqarish
 for value in dic.values():

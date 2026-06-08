@@ -108,4 +108,4 @@ join groups g
 on g.id = s.group_id
 where g.name like 'A%'
 order by s.full_name asc
-limit 20
+limit 22
