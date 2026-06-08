@@ -1,0 +1,111 @@
+select 
+    s.full_name, 
+    s.age, 
+    g.name as group_name
+from students s 
+join groups g
+on s.group_id = g.id
+where s.age>20
+order by s.age desc
+limit 5
+
+
+
+select 
+    b.title,
+    b.year,
+    a.full_name 
+from books b 
+join authors a 
+on b.author_id = a.id
+where b.year >2020
+order by b.year desc
+limit 5
+
+select 
+    c.full_name,
+   sum(o.total_price) as  total_spent
+from customers c
+join orders o
+on c.id= o.customer_id
+where o.total_price>100000
+GROUP BY c.id, c.full_name
+order by  total_spent desc
+limit 10
+
+
+select 
+    g.name,
+    count(s.id) as guruh_soni
+from students s
+join groups g 
+on s.group_id = g.id
+GROUP BY g.id, g.name
+having count(s.id)>5
+order by guruh_soni desc
+
+
+
+select
+    p.name,
+    p.price,
+    c.name 
+from products p
+join categories c
+on p.category_id = c.id
+where p.price>50000
+order by p.price desc
+
+
+select 
+    d.name,
+    avg(e.salary) as ortacha 
+from employees e
+join departments d
+on e.department_id = d.id
+group_by d.id, d.name
+having avg(salary)>3000000
+order by ortacha desc
+
+select 
+    u.full_name,
+    count(p.id) as maqola_soni
+from users u
+join posts p
+on u.id = p.user_id
+group by u.id, u.full_name
+having count(p.id)>=5
+order by maqola_soni desc
+    
+
+select 
+    c.full_name,
+    sum(o.total_price) as jami
+from customers as c
+join orders as o
+on c.id = o.customer_id
+GROUP BY c.id, c.full_name
+having sum(o.total_price)>1000000
+order by jami desc
+
+
+select
+    t.full_name,
+    count(c.id) as kurs_soni
+from teachers t 
+join courses c
+on t.id = c.teacher_id
+group by t.id, t.full_name
+having count(c.id)>=2
+order by kurs_soni desc
+
+
+select
+    s.full_name,
+    g.name
+from students s
+join groups g
+on g.id = s.group_id
+where g.name like 'A%'
+order by s.full_name asc
+limit 20
